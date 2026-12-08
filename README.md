@@ -52,7 +52,7 @@ lies in every one.
 
 In Lean the gap is one line:
 
-- [`FailingStep.lean` line 32](FailingStep.lean#L32) and [line 42](FailingStep.lean#L42).
+- [`FailingStep.lean` line 163](FailingStep.lean#L163) and [line 172](FailingStep.lean#L172).
   The argument written out in full. Lean rejects only the lines marked `>>> GAP <<<`:
   it has "no divisor below a bound covers k" and needs "no divisor covers k".
 - [`VideoKeyStep`](TwinPrimeVideo.lean#L133) states the missing step as a rule, and
@@ -160,7 +160,7 @@ Friedlander–Iwaniec, *Opera de Cribro*.
 | File | Content | Status |
 |---|---|---|
 | [`TwinPrimeVideo.lean`](TwinPrimeVideo.lean) | The argument, step by step: correct lemmas, the final step as `VideoKeyStep`, its refutation, false survivors, the open conjecture (`sorry`) | builds |
-| [`FailingStep.lean`](FailingStep.lean) | The full argument with no `sorry` | fails on purpose, 2 errors |
+| [`FailingStep.lean`](FailingStep.lean) | The full argument with no `sorry`, self-contained: paste it into the browser as is | fails on purpose, 2 errors |
 | [`Mirror.lean`](Mirror.lean) | The mirror test | builds |
 | [`SqrtSieve.lean`](SqrtSieve.lean) | The repair target is equivalent to the conjecture | builds |
 | [`Explore.lean`](Explore.lean) | Runnable numbers: missing indices, periods, windows, who covers k | builds |
@@ -175,8 +175,9 @@ lines).
 **In the browser, no install.** Open [live.lean-lang.org](https://live.lean-lang.org),
 paste a file, wait for the check. Start with [`Explore.lean`](Explore.lean): the
 results show in the right panel when the cursor is on an `#eval` line. Change 17 to
-19, or 60 to any index. Then paste [`Mirror.lean`](Mirror.lean) or
-[`TwinPrimeVideo.lean`](TwinPrimeVideo.lean). No red underline means Lean accepted it.
+19, or 60 to any index. Then paste [`FailingStep.lean`](FailingStep.lean): everything is accepted except the
+two `>>> GAP <<<` lines at the bottom, underlined in red. Every file here can be
+pasted on its own. No red underline means Lean accepted it.
 
 **Locally.**
 
