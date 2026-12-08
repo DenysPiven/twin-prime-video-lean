@@ -14,7 +14,7 @@ bottom. Lean underlines exactly those in red. Both errors say the same thing:
 
 Nothing in the video gets from the first statement to the second.
 
-Locally:  lake env lean FailingStep.lean
+Locally:  lake env lean lean/FailingStep.lean
 -/
 
 def Prime' (p : Nat) : Prop := 2 ≤ p ∧ ∀ d, d ∣ p → d = 1 ∨ d = p

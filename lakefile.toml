@@ -7,15 +7,20 @@ scope = "leanprover-community"
 
 [[lean_lib]]
 name = "TwinPrimeVideo"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "Mirror"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "SqrtSieve"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "TwinPrimeVideoCore"
+srcDir = "lean"
 
 [[lean_lib]]
 name = "Explore"
+srcDir = "lean"

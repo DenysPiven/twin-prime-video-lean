@@ -15,10 +15,10 @@ claim below links to the line where it is checked.
 
 | Claim (video / paper) | Lean |
 |---|---|
-| Primes above 3 are 6n ± 1 (2:08, §1.1) | [`prime_mod_six`](TwinPrimeVideo.lean#L19) |
-| Each prime p ≥ 5 covers exactly two index classes mod p, K alpha and K beta, and they differ (7:24, §2.2) | [`two_classes`](TwinPrimeVideo.lean#L30) |
-| For a finite prime set S the missing ratio M = ∏ (p−2)/p is positive, so E = 1 − M < 1 and S alone never covers every k ≥ l (20:26, §2.2.4) | [`finite_stage_survivors`](TwinPrimeVideo.lean#L93) |
-| If **no** number at all divides 6k−1 or 6k+1, the pair is a twin prime pair | [`uncovered_is_twin`](TwinPrimeVideo.lean#L100) |
+| Primes above 3 are 6n ± 1 (2:08, §1.1) | [`prime_mod_six`](lean/TwinPrimeVideo.lean#L19) |
+| Each prime p ≥ 5 covers exactly two index classes mod p, K alpha and K beta, and they differ (7:24, §2.2) | [`two_classes`](lean/TwinPrimeVideo.lean#L30) |
+| For a finite prime set S the missing ratio M = ∏ (p−2)/p is positive, so E = 1 − M < 1 and S alone never covers every k ≥ l (20:26, §2.2.4) | [`finite_stage_survivors`](lean/TwinPrimeVideo.lean#L93) |
+| If **no** number at all divides 6k−1 or 6k+1, the pair is a twin prime pair | [`uncovered_is_twin`](lean/TwinPrimeVideo.lean#L100) |
 
 ## Where it breaks
 
@@ -52,11 +52,11 @@ lies in every one.
 
 In Lean the gap is one line:
 
-- [`FailingStep.lean` line 163](FailingStep.lean#L163) and [line 172](FailingStep.lean#L172).
+- [`FailingStep.lean` line 163](lean/FailingStep.lean#L163) and [line 172](lean/FailingStep.lean#L172).
   The argument written out in full. Lean rejects only the lines marked `>>> GAP <<<`:
   it has "no divisor below a bound covers k" and needs "no divisor covers k".
-- [`VideoKeyStep`](TwinPrimeVideo.lean#L133) states the missing step as a rule, and
-  [`video_key_step_false`](TwinPrimeVideo.lean#L154) proves the rule is false.
+- [`VideoKeyStep`](lean/TwinPrimeVideo.lean#L133) states the missing step as a rule, and
+  [`video_key_step_false`](lean/TwinPrimeVideo.lean#L154) proves the rule is false.
 
 ## Three checks you can do by hand
 
@@ -66,13 +66,13 @@ Index 60 gives remainders 0, 4, 5, 8, 9, so it is missing. But the pair is
 (359, 361) and 361 = 19 × 19. The next prime covers it: K19 beta = 19b + 3, b = 3.
 Up to index 150 the same set has six such missing non-twins: 60, 73, 98, 117, 140, 142.
 In one full period (85,085 indices) 22,278 are missing and only 4,635 of them are
-twin pairs. Run [`Explore.lean`](Explore.lean) to reproduce and change the numbers.
+twin pairs. Run [`Explore.lean`](lean/Explore.lean) to reproduce and change the numbers.
 
 **2. It happens at every stage, beyond every bound.** Take any prime set up to P
 and any bound L. Let a be a multiple of every number up to P, with a ≥ L, and put
 k = a(6a + 2). Then 6k is a multiple of every prime in the set, so k is missing.
 But 6k + 1 = (6a + 1)², never prime. So "missing for S" can never by itself mean
-"twin prime", for any S. Lean: [`finite_stage_false_survivors`](TwinPrimeVideo.lean#L177).
+"twin prime", for any S. Lean: [`finite_stage_false_survivors`](lean/TwinPrimeVideo.lean#L177).
 
 **3. The mirror test.** Run the same argument on the single number k instead of the
 pair (6k−1, 6k+1). Prime p now covers one class, k ≡ 0 (mod p). The pattern still
@@ -80,7 +80,7 @@ repeats with period ∏ p, the missing ratio is M = ∏ (p−1)/p > 0, and E < 1
 every finite set. The same final step then says: no set of primes covers every k,
 so infinitely many k ≥ 2 are divisible by no prime. That is absurd. Every step
 before the last is the same as in the video, so the last step is the broken one.
-Lean: [`Mirror.lean`](Mirror.lean).
+Lean: [`Mirror.lean`](lean/Mirror.lean).
 
 ## Questions from the comment thread
 
@@ -110,7 +110,7 @@ No. The primes have density 0 and are infinite. Density 0 settles nothing.
 > For every L there is a prime set 5..P and an index k ≥ L that is missing for it
 > **and lies below q²/6**.
 
-[`twin_primes_iff_sqrt_sieve`](SqrtSieve.lean#L42) proves that this statement is
+[`twin_primes_iff_sqrt_sieve`](lean/SqrtSieve.lean#L42) proves that this statement is
 equivalent to the twin prime conjecture. So there is no small patch: a repaired
 argument must contain a full proof of the conjecture.
 
@@ -157,14 +157,17 @@ Friedlander–Iwaniec, *Opera de Cribro*.
 
 ## Files
 
+All Lean sources are in [`lean/`](lean). The root holds only this README and the
+Lake project files (`lakefile.toml`, `lake-manifest.json`, `lean-toolchain`).
+
 | File | Content | Status |
 |---|---|---|
-| [`TwinPrimeVideo.lean`](TwinPrimeVideo.lean) | The argument, step by step: correct lemmas, the final step as `VideoKeyStep`, its refutation, false survivors, the open conjecture (`sorry`) | builds |
-| [`FailingStep.lean`](FailingStep.lean) | The full argument with no `sorry`, self-contained: paste it into the browser as is | fails on purpose, 2 errors |
-| [`Mirror.lean`](Mirror.lean) | The mirror test | builds |
-| [`SqrtSieve.lean`](SqrtSieve.lean) | The repair target is equivalent to the conjecture | builds |
-| [`Explore.lean`](Explore.lean) | Runnable numbers: missing indices, periods, windows, who covers k | builds |
-| [`TwinPrimeVideoCore.lean`](TwinPrimeVideoCore.lean) | Main file again in plain Lean, no Mathlib | builds |
+| [`TwinPrimeVideo.lean`](lean/TwinPrimeVideo.lean) | The argument, step by step: correct lemmas, the final step as `VideoKeyStep`, its refutation, false survivors, the open conjecture (`sorry`) | builds |
+| [`FailingStep.lean`](lean/FailingStep.lean) | The full argument with no `sorry`, self-contained: paste it into the browser as is | fails on purpose, 2 errors |
+| [`Mirror.lean`](lean/Mirror.lean) | The mirror test | builds |
+| [`SqrtSieve.lean`](lean/SqrtSieve.lean) | The repair target is equivalent to the conjecture | builds |
+| [`Explore.lean`](lean/Explore.lean) | Runnable numbers: missing indices, periods, windows, who covers k | builds |
+| [`TwinPrimeVideoCore.lean`](lean/TwinPrimeVideoCore.lean) | Main file again in plain Lean, no Mathlib | builds |
 
 The only `sorry` is the open conjecture. Every other theorem depends only on Lean's
 standard axioms `propext`, `Classical.choice`, `Quot.sound` (see the `#print axioms`
@@ -173,9 +176,9 @@ lines).
 ## Run it
 
 **In the browser, no install.** Open [live.lean-lang.org](https://live.lean-lang.org),
-paste a file, wait for the check. Start with [`Explore.lean`](Explore.lean): the
+paste a file, wait for the check. Start with [`Explore.lean`](lean/Explore.lean): the
 results show in the right panel when the cursor is on an `#eval` line. Change 17 to
-19, or 60 to any index. Then paste [`FailingStep.lean`](FailingStep.lean): everything is accepted except the
+19, or 60 to any index. Then paste [`FailingStep.lean`](lean/FailingStep.lean): everything is accepted except the
 two `>>> GAP <<<` lines at the bottom, underlined in red. Every file here can be
 pasted on its own. No red underline means Lean accepted it.
 
@@ -193,7 +196,7 @@ pasted on its own. No red underline means Lean accepted it.
    `lake exe cache get` downloads prebuilt Mathlib. Without it the build takes hours.
 3. See the gap:
    ```bash
-   lake env lean FailingStep.lean
+   lake env lean lean/FailingStep.lean
    ```
 
 ## Learning Lean
@@ -208,6 +211,6 @@ pasted on its own. No red underline means Lean accepted it.
 The conjecture is stated in Lean 4 in
 [google-deepmind/formal-conjectures](https://github.com/google-deepmind/formal-conjectures)
 and listed at [lefttosolve.com/p/TwinPrimes.twin_primes](https://lefttosolve.com/p/TwinPrimes.twin_primes).
-[`twin_primes`](TwinPrimeVideo.lean#L197) here is the same statement. Replace its
+[`twin_primes`](lean/TwinPrimeVideo.lean#L197) here is the same statement. Replace its
 `sorry` with a proof that `lake build` accepts and the proof is correct, with no
 peer review needed.
