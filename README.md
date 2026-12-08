@@ -22,9 +22,16 @@ claim below links to the line where it is checked.
 
 ## Where it breaks
 
-Video 21:47 – 22:08, paper §2.2.4, last paragraph: because E < 1 for every finite
-prime set, the pattern is said to stay incomplete "even over all primes", so a limit
-to the twin primes cannot exist.
+Because E < 1 for every finite prime set, the pattern is said to stay incomplete
+"even over all primes", so a limit to the twin primes cannot exist.
+
+- **Video:** 21:47 – 22:08, the recap.
+- **Paper:** page 7, the paragraph right after equation (2.25). Everything up to
+  "E < 1 for all p_j" is correct. The break is the next step: that the requirement
+  still cannot be met when S includes infinitely many primes. Equation (2.24) itself
+  says M trends to 0, so E trends to 1. The abstract states the same thing: the limit
+  of the ratio is 1, "therefore" the requirement cannot be met. A limit equal to 1 is
+  exactly the case that does not exclude full coverage.
 
 Two different statements are being treated as one:
 
