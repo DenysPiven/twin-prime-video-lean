@@ -1,0 +1,15 @@
+name = "twin-prime-video"
+defaultTargets = ["TwinPrimeVideo", "SqrtSieve", "TwinPrimeVideoCore"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+
+[[lean_lib]]
+name = "TwinPrimeVideo"
+
+[[lean_lib]]
+name = "SqrtSieve"
+
+[[lean_lib]]
+name = "TwinPrimeVideoCore"
