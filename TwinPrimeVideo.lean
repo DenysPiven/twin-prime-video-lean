@@ -69,28 +69,32 @@ example : ((Finset.range 35).filter fun n =>
 def Cover (d n : ℕ) : Prop :=
   2 ≤ d ∧ ((d ∣ 6 * n - 1 ∧ d < 6 * n - 1) ∨ (d ∣ 6 * n + 1 ∧ d < 6 * n + 1))
 
+/-- Every positive multiple of m! survives sieve stage m (all d < m):
+    6n is divisible by every d < m, so 6n ± 1 is divisible by none of them. -/
+theorem multiple_of_factorial_survives (m t : ℕ) (ht : 1 ≤ t) :
+    ∀ d, d < m → ¬ Cover d (m.factorial * t) := by
+  have hf := Nat.factorial_pos m
+  rintro d hdm ⟨hd2, hc⟩
+  have h6 : d ∣ 6 * (m.factorial * t) :=
+    Dvd.dvd.mul_left (Dvd.dvd.mul_right (Nat.dvd_factorial (by omega) hdm.le) _) _
+  have hpos : 1 ≤ m.factorial * t := Nat.mul_pos hf ht
+  have h1 : d ∣ 1 := by
+    rcases hc with ⟨h, _⟩ | ⟨h, _⟩
+    · have := Nat.dvd_sub h6 h
+      rwa [show 6 * (m.factorial * t) - (6 * (m.factorial * t) - 1) = 1 by omega] at this
+    · have := Nat.dvd_sub h h6
+      rwa [show 6 * (m.factorial * t) + 1 - 6 * (m.factorial * t) = 1 by omega] at this
+  have := Nat.le_of_dvd one_pos h1
+  omega
+
 /-- Video's correct claim: every FINITE sieve stage (all d < m) leaves
-    surviving indices beyond any bound L. -/
+    surviving indices beyond any bound L.
+    (Paper: "E < 1 for every finite prime set".) -/
 theorem finite_stage_survivors :
     ∀ m L, ∃ n, n ≥ L ∧ ∀ d, d < m → ¬ Cover d n := by
   intro m L
   have hf := Nat.factorial_pos m
-  refine ⟨m.factorial * (L + 1), ?_, ?_⟩
-  · nlinarith
-  · rintro d hdm ⟨hd2, hc⟩
-    have h6 : d ∣ 6 * (m.factorial * (L + 1)) :=
-      Dvd.dvd.mul_left (Dvd.dvd.mul_right (Nat.dvd_factorial (by omega) hdm.le) _) _
-    have hpos : 1 ≤ m.factorial * (L + 1) := Nat.one_le_iff_ne_zero.mpr (by positivity)
-    have h1 : d ∣ 1 := by
-      rcases hc with ⟨h, _⟩ | ⟨h, _⟩
-      · have := Nat.dvd_sub h6 h
-        rwa [show 6 * (m.factorial * (L + 1)) - (6 * (m.factorial * (L + 1)) - 1) = 1 by omega]
-          at this
-      · have := Nat.dvd_sub h h6
-        rwa [show 6 * (m.factorial * (L + 1)) + 1 - 6 * (m.factorial * (L + 1)) = 1 by omega]
-          at this
-    have := Nat.le_of_dvd one_pos h1
-    omega
+  exact ⟨m.factorial * (L + 1), by nlinarith, multiple_of_factorial_survives m (L + 1) (by omega)⟩
 
 /-- If NO d covers n (n ≥ 1), then 6n-1 and 6n+1 really are twin primes. -/
 theorem uncovered_is_twin (n : ℕ) (hn : 1 ≤ n) (h : ∀ d, ¬ Cover d n) :
@@ -163,6 +167,28 @@ example : (∀ p ∈ [5, 7], ¬ p ∣ 209 ∧ ¬ p ∣ 211) ∧ ¬ (209).Prime :
 example : (∀ p ∈ [5, 7, 11, 13, 17], ¬ p ∣ 359 ∧ ¬ p ∣ 361) ∧ ¬ (361).Prime := by
   refine ⟨by decide, ?_⟩; norm_num
 
+/-- Video 21:47: "even at the first of the repeating congruent patterns, there is
+    a six coprime index where twin primes exist."
+
+    FALSE in general: at EVERY sieve stage m, beyond EVERY bound L, there is a
+    surviving ("missing") index n that is NOT a twin pair, because 6n + 1 is a
+    perfect square. So a missing index proves nothing about twin primes: the
+    square (6a+1)² simply has no small factor, and a later prime will cover it. -/
+theorem finite_stage_false_survivors :
+    ∀ m L, ∃ n, n ≥ L ∧ (∀ d, d < m → ¬ Cover d n) ∧ ¬ (6 * n + 1).Prime := by
+  intro m L
+  have hf := Nat.factorial_pos m
+  -- a = m!(L+1),  n = a(6a+2),  6n+1 = (6a+1)²
+  refine ⟨m.factorial * ((L + 1) * (6 * (m.factorial * (L + 1)) + 2)),
+    Nat.le_trans (Nat.le_trans (by omega : L ≤ (L + 1) * 1) (Nat.mul_le_mul_left _ (by omega)))
+      (Nat.le_mul_of_pos_left _ hf),
+    multiple_of_factorial_survives m _ (Nat.mul_pos (by omega) (by omega)), ?_⟩
+  have e : 6 * (m.factorial * ((L + 1) * (6 * (m.factorial * (L + 1)) + 2))) + 1
+      = (6 * (m.factorial * (L + 1)) + 1) * (6 * (m.factorial * (L + 1)) + 1) := by ring
+  rw [e]
+  have : 1 ≤ m.factorial * (L + 1) := Nat.mul_pos hf (by omega)
+  exact Nat.not_prime_mul (by omega) (by omega)
+
 /-! ## Part 5. The conjecture itself (still open) -/
 
 /-- Same statement as `TwinPrimes.twin_primes` in google-deepmind/formal-conjectures
@@ -175,6 +201,7 @@ end TwinPrimeVideo
 
 #print axioms TwinPrimeVideo.finite_stage_survivors
 #print axioms TwinPrimeVideo.two_classes
+#print axioms TwinPrimeVideo.finite_stage_false_survivors
 #print axioms TwinPrimeVideo.video_argument
 #print axioms TwinPrimeVideo.video_key_step_false
 #print axioms TwinPrimeVideo.twin_primes

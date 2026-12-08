@@ -1,12 +1,24 @@
 /-
-The "rescue" condition for the video's sieve.
-The video's index sieve, run only up to √(6n+1), is EXACTLY the twin prime
-conjecture: surviving the sieve below the square root is the same as being a
-twin pair. So any rescue of the video must prove the conjecture itself.
+THE REPAIR TARGET.
+
+What the video would have to prove to become a proof:
+
+    for every L there is an index n ≥ L that survives every divisor d
+    with d² ≤ 6n + 1                                   (`SqrtSurvivor n`)
+
+In the video's words: for every L there is a prime set 5..P and an index k ≥ L
+that is missing for that set AND lies below the safe window q²/6 (q = next
+prime after P). Inside that window, "missing" really means "twin prime".
+
+`twin_primes_iff_sqrt_sieve` below proves this target is EQUIVALENT to the twin
+prime conjecture. So there is no cheaper repair: any fix of the argument has to
+contain a full proof of the conjecture. The period argument (survivors exist
+somewhere in each period of length 5·7·…·P) says nothing about the window,
+which is far shorter than the period.
 -/
 import Mathlib
 
-namespace TwinPrimeAngles
+namespace SqrtSieve
 
 /-- Index n survives every trial divisor d with d² ≤ 6n+1. -/
 def SqrtSurvivor (n : ℕ) : Prop :=
@@ -64,6 +76,6 @@ theorem twin_primes_iff_sqrt_sieve :
     · rw [show 6 * n - 1 + 2 = 6 * n + 1 by omega]
       exact prime_of_no_small_divisor (by omega) fun d hd hdd => (hn d hd hdd).2
 
-end TwinPrimeAngles
+end SqrtSieve
 
-#print axioms TwinPrimeAngles.twin_primes_iff_sqrt_sieve
+#print axioms SqrtSieve.twin_primes_iff_sqrt_sieve
